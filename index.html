@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentTrack | Candidate Tracking System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>TalentTrack</h2>
+        <p>Recruitment Management</p>
+
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#add-candidate">Add Candidate</a>
+            <a href="#candidate-list">Candidate List</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Recruitment Workspace
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="page-header">
+            <h1>Candidate Tracking System</h1>
+            <p>Manage candidates and track recruitment progress.</p>
+        </header>
+
+        <section id="dashboard">
+            <h2>Recruitment Overview</h2>
+            <div class="dashboard-grid" id="dashboardStats"></div>
+        </section>
+
+        <section class="panel" id="add-candidate">
+
+            <h2>Candidate Information</h2>
+
+            <form id="candidateForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="candidateName">Candidate Name</label>
+                        <input type="text" id="candidateName"
+                            placeholder="Enter candidate name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="candidateEmail">Email Address</label>
+                        <input type="email" id="candidateEmail"
+                            placeholder="Enter email address" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="candidateSkills">Technical Skills</label>
+                        <input type="text" id="candidateSkills"
+                            placeholder="Python, Java, SQL">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="candidateExperience">Experience (Years)</label>
+                        <input type="number" id="candidateExperience"
+                            min="0" step="0.5" placeholder="Enter experience">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="candidateStatus">Interview Status</label>
+                        <select id="candidateStatus">
+                            <option>Applied</option>
+                            <option>Submitted</option>
+                            <option>Interview Scheduled</option>
+                            <option>Selected</option>
+                            <option>Rejected</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button type="submit" id="submitButton">
+                    Add Candidate
+                </button>
+
+                <button type="button" id="cancelEdit" hidden>
+                    Cancel Edit
+                </button>
+
+            </form>
+
+        </section>
+
+        <section class="panel" id="candidate-list">
+
+            <h2>Candidate Directory</h2>
+
+            <div class="toolbar">
+
+                <input type="search" id="searchInput"
+                    aria-label="Search candidates"
+                    placeholder="Search name, email or skills...">
+
+                <select id="statusFilter" aria-label="Filter by status">
+                    <option>All Statuses</option>
+                    <option>Applied</option>
+                    <option>Submitted</option>
+                    <option>Interview Scheduled</option>
+                    <option>Selected</option>
+                    <option>Rejected</option>
+                </select>
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Candidate Name</th>
+                            <th>Email</th>
+                            <th>Skills</th>
+                            <th>Experience</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="candidateTable"></tbody>
+
+                </table>
+
+            </div>
+
+            <p id="emptyMessage" hidden>No candidates found.</p>
+
+        </section>
+
+        <footer>
+            TalentTrack | Developed by Shaik Nazeera
+            <p>HTML, CSS and JavaScript Project</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
