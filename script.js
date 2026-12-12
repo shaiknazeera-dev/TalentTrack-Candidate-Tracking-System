@@ -133,6 +133,7 @@ function displayCandidates() {
 
         const values = [
             candidate.name,
+            candidate.gender || "Not specified",
             candidate.email,
             candidate.skills || "Not specified",
             candidate.experience === ""
@@ -228,7 +229,10 @@ form.addEventListener("submit", function (event) {
 
     } else {
 
-        candidates[editingIndex] = candidate;
+       candidates[editingIndex] = {
+    ...candidates[editingIndex],
+    ...candidate
+};
     }
 
     saveCandidates();
@@ -307,3 +311,46 @@ statusFilter.addEventListener("change", displayCandidates);
 // Initialize application
 
 displayCandidates();
+// Quick Add Candidate
+
+const quickAddForm = document.getElementById("quickAddForm");
+
+quickAddForm.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+    const quickName = document.getElementById("quickName");
+
+    const gender = quickAddForm.querySelector(
+        'input[name="gender"]:checked'
+    );
+
+    const quickStatus = document.getElementById("quickStatus");
+
+    if (!quickName.value.trim() || !gender) {
+        alert("Please enter name and select gender.");
+        return;
+    }
+
+    const candidate = {
+        name: quickName.value.trim(),
+        gender: gender.value,
+        email: "",
+        skills: "",
+        experience: "",
+        status: quickStatus.value
+    };
+
+    candidates.push(candidate);
+
+    saveCandidates();
+
+    searchInput.value = "";
+    statusFilter.value = "All Statuses";
+
+    displayCandidates();
+
+    quickAddForm.reset();
+
+    alert("Candidate added successfully!");
+});

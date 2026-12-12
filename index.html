@@ -17,6 +17,7 @@
             <a href="#dashboard">Dashboard</a>
             <a href="#add-candidate">Add Candidate</a>
             <a href="#candidate-list">Candidate List</a>
+            <a href="#quick-add">Quick Add</a>
         </nav>
 
         <div class="sidebar-footer">
@@ -53,7 +54,7 @@
                     <div class="form-group">
                         <label for="candidateEmail">Email Address</label>
                         <input type="email" id="candidateEmail"
-                            placeholder="Enter email address" required>
+                            placeholder="Enter email address" >
                     </div>
 
                     <div class="form-group">
@@ -92,7 +93,56 @@
             </form>
 
         </section>
+<section class="panel" id="quick-add">
+    <h2>Quick Add Candidate</h2>
 
+    <form id="quickAddForm">
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="quickName">Candidate Name</label>
+                <input type="text" id="quickName"
+                    placeholder="Enter candidate name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Gender</label>
+
+                <div class="gender-options">
+                    <label>
+                        <input type="radio" name="gender"
+                            value="Male" required> Male
+                    </label>
+
+                    <label>
+                        <input type="radio" name="gender"
+                            value="Female"> Female
+                    </label>
+
+                    <label>
+                        <input type="radio" name="gender"
+                            value="Other"> Other
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="quickStatus">Interview Status</label>
+
+                <select id="quickStatus">
+                    <option>Applied</option>
+                    <option>Submitted</option>
+                    <option>Interview Scheduled</option>
+                    <option>Selected</option>
+                    <option>Rejected</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit">Add Candidate</button>
+    </form>
+</section>
         <section class="panel" id="candidate-list">
 
             <h2>Candidate Directory</h2>
@@ -120,6 +170,7 @@
                     <thead>
                         <tr>
                             <th>Candidate Name</th>
+                            <th>Gender</th>
                             <th>Email</th>
                             <th>Skills</th>
                             <th>Experience</th>
